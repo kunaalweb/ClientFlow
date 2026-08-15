@@ -1,0 +1,103 @@
+
+> clientflow@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.36:3000
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 8.7s
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 2.2s (196 modules)
+ ○ Compiling /register ...
+ ✓ Compiled /register in 6.1s (597 modules)
+ GET /register 200 in 9603ms
+ ○ Compiling /api/auth/register ...
+ ✓ Compiled /api/auth/register in 3.7s (738 modules)
+ POST /api/auth/register 201 in 6932ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 3.9s (771 modules)
+ GET /dashboard 200 in 4656ms
+ GET /dashboard 200 in 135ms
+ ○ Compiling /api/auth/me ...
+ ✓ Compiled /api/auth/me in 2.2s (777 modules)
+ GET /api/auth/me 200 in 3030ms
+ GET /api/auth/me 200 in 3035ms
+ GET /api/dashboard 200 in 3153ms
+ GET /api/dashboard 200 in 3184ms
+ ○ Compiling /projects ...
+ ✓ Compiled /projects in 2.3s (788 modules)
+ GET /projects?new=1 200 in 2874ms
+ GET /projects?new=1 200 in 110ms
+ ○ Compiling /api/clients ...
+ ✓ Compiled /api/clients in 2.4s (793 modules)
+ GET /api/projects 200 in 2988ms
+ GET /api/projects 200 in 3011ms
+ GET /api/clients 200 in 3034ms
+ GET /api/clients 200 in 3044ms
+ GET /projects 200 in 3261ms
+ GET /projects 200 in 132ms
+ ○ Compiling /settings ...
+ ✓ Compiled /settings in 1737ms (800 modules)
+ GET /settings 200 in 2207ms
+ ○ Compiling /api/users/me ...
+ ✓ Compiled /api/users/me in 1475ms (802 modules)
+ GET /api/users/me 200 in 2090ms
+ GET /api/users/me 200 in 2102ms
+ PATCH /api/users/me 200 in 99ms
+ ○ Compiling /activity ...
+ ✓ Compiled /activity in 1369ms (809 modules)
+ GET /activity 200 in 1887ms
+ ○ Compiling /api/activity ...
+ ✓ Compiled /api/activity in 1481ms (811 modules)
+ GET /api/activity?limit=100 200 in 1967ms
+ GET /api/activity?limit=100 200 in 1977ms
+ GET /api/activity?limit=100 200 in 65ms
+ ○ Compiling /documents ...
+ ✓ Compiled /documents in 1472ms (816 modules)
+ GET /documents 200 in 2182ms
+ ○ Compiling /api/documents ...
+ ✓ Compiled /api/documents in 3.2s (818 modules)
+ GET /api/projects 200 in 3621ms
+ GET /api/projects 200 in 3634ms
+ GET /api/documents 200 in 3642ms
+ GET /api/documents 200 in 3644ms
+ ○ Compiling /invoices ...
+ ✓ Compiled /invoices in 4s (836 modules)
+ GET /invoices 200 in 5295ms
+ GET /invoices 200 in 290ms
+ GET /invoices 200 in 124ms
+ ○ Compiling /api/clients ...
+ ✓ Compiled /api/clients in 3.9s (816 modules)
+ GET /api/projects 200 in 5239ms
+ GET /api/projects 200 in 5308ms
+ GET /api/invoices 200 in 5397ms
+ GET /api/invoices 200 in 5486ms
+ GET /api/clients 200 in 5490ms
+ GET /api/clients 200 in 5492ms
+ GET /invoices 200 in 293ms
+ GET /dashboard 200 in 340ms
+ GET /dashboard 200 in 132ms
+ ○ Compiling /api/dashboard ...
+ ✓ Compiled /api/dashboard in 838ms (562 modules)
+ GET /api/dashboard 200 in 1256ms
+ GET /api/dashboard 200 in 1341ms
+ GET /projects 200 in 942ms
+ GET /api/projects 200 in 764ms
+ GET /api/clients 200 in 784ms
+ GET /api/projects 200 in 804ms
+ GET /api/clients 200 in 823ms
+ GET /settings 200 in 580ms
+ ○ Compiling /api/users/me ...
+ ✓ Compiled /api/users/me in 2.6s (550 modules)
+ GET /api/users/me 200 in 3215ms
+ GET /api/users/me 200 in 3219ms
+ GET /dashboard 200 in 329ms
+ ○ Compiling /api/dashboard ...
+ ✓ Compiled /api/dashboard in 797ms (554 modules)
+ GET /api/dashboard 200 in 1332ms
+ GET /api/dashboard 200 in 1334ms

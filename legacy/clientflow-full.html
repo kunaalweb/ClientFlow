@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClientFlow — Freelancer Client Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+         :root {
+            --espresso: #1A1208;
+            --cream: #F5EDE3;
+            --blush: #EDE0D4;
+            --terracotta: #C97B5A;
+            --terra-dark: #A85E3E;
+            --brown: #2D1F0E;
+            --brown-mid: #6B4A30;
+            --brown-light: #9C7556;
+            --card: #F9F3ED;
+            --border: #DDD0C3;
+            --white: #FFFAF7;
+            --green: #5C9E6A;
+            --green-bg: rgba(92, 158, 106, 0.1);
+            --green-dark: #3E7A4A;
+            --red: #A84444;
+            --red-bg: rgba(168, 68, 68, 0.1);
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+        /* NAV */
+        
+        nav {
+            background: var(--espresso);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            height: 64px;
+            border-bottom: 1px solid rgba(201, 123, 90, 0.25)
+        }
+        
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 0.02em;
+            cursor: pointer
+        }
+        
+        .nav-logo span {
+            color: var(--terracotta)
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+        
+        .nav-bell {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(201, 123, 90, 0.1);
+            border: 1px solid rgba(201, 123, 90, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background .2s
+        }
+        
+        .nav-bell:hover {
+            background: rgba(201, 123, 90, 0.2)
+        }
+        
+        .nav-bell svg {
+            stroke: var(--terracotta);
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .notif-dot {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 7px;
+            height: 7px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            border: 2px solid var(--espresso)
+        }
+        
+        .nav-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: .9rem;
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer
+        }
+        
+        .nav-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 123, 90, 0.2);
+            border-radius: 8px;
+            padding: 7px 14px;
+            cursor: pointer;
+            transition: background .2s
+        }
+        
+        .nav-search:hover {
+            background: rgba(255, 255, 255, 0.08)
+        }
+        
+        .nav-search svg {
+            stroke: rgba(245, 237, 227, 0.4);
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .nav-search span {
+            font-size: 0.75rem;
+            color: rgba(245, 237, 227, 0.35);
+            letter-spacing: 0.04em
+        }
+        /* LAYOUT */
+        
+        .layout {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: var(--espresso);
+            min-height: calc(100vh - 64px);
+            padding: 32px 0;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow-y: auto
+        }
+        
+        .sidebar-section {
+            padding: 0 16px;
+            margin-bottom: 6px
+        }
+        
+        .sidebar-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(245, 237, 227, 0.28);
+            font-weight: 600;
+            padding: 0 12px;
+            margin-bottom: 6px
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .15s;
+            text-decoration: none;
+            margin-bottom: 2px;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            font-family: 'Inter', sans-serif
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(245, 237, 227, 0.06)
+        }
+        
+        .sidebar-item.active {
+            background: rgba(201, 123, 90, 0.18)
+        }
+        
+        .sidebar-item .si-icon {
+            width: 16px;
+            height: 16px;
+            stroke: rgba(245, 237, 227, 0.35);
+            flex-shrink: 0;
+            transition: stroke .15s;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .sidebar-item.active .si-icon,
+        .sidebar-item:hover .si-icon {
+            stroke: var(--terracotta)
+        }
+        
+        .sidebar-item .si-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: rgba(245, 237, 227, 0.4);
+            transition: color .15s
+        }
+        
+        .sidebar-item.active .si-label,
+        .sidebar-item:hover .si-label {
+            color: var(--cream)
+        }
+        
+        .sidebar-badge {
+            margin-left: auto;
+            background: var(--terracotta);
+            color: var(--white);
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 99px
+        }
+        
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(245, 237, 227, 0.07);
+            margin: 10px 16px
+        }
+        /* MAIN */
+        
+        .main {
+            flex: 1;
+            margin-left: 240px;
+            padding: 44px 52px;
+            min-height: calc(100vh - 64px)
+        }
+        
+        .page {
+            display: none
+        }
+        
+        .page.active {
+            display: block
+        }
+        /* PAGE HEADER */
+        
+        .pg-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 10px
+        }
+        
+        .pg-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--brown);
+            line-height: 1.1;
+            margin-bottom: 6px
+        }
+        
+        .pg-title em {
+            color: var(--terracotta);
+            font-style: italic
+        }
+        
+        .pg-sub {
+            font-size: 0.85rem;
+            color: var(--brown-light)
+        }
+        
+        .pg-hd {
+            margin-bottom: 40px
+        }
+        
+        .pg-hd-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 40px
+        }
+        /* BUTTONS */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none
+        }
+        
+        .btn svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .btn-primary {
+            background: var(--terracotta);
+            color: var(--white)
+        }
+        
+        .btn-primary:hover {
+            background: var(--terra-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(201, 123, 90, 0.35)
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--brown-mid)
+        }
+        
+        .btn-ghost:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta)
+        }
+        
+        .btn-dark {
+            background: var(--espresso);
+            color: var(--cream)
+        }
+        
+        .btn-dark:hover {
+            background: #2a1f10
+        }
+        
+        .btn-sm {
+            padding: 7px 16px;
+            font-size: 0.74rem
+        }
+        /* CARDS */
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px
+        }
+        
+        .card-sm {
+            padding: 20px 24px
+        }
+        /* SECTION HD */
+        
+        .sec-hd {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 22px
+        }
+        
+        .sec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--brown)
+        }
+        
+        .sec-action {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--terracotta);
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(201, 123, 90, 0.3);
+            padding-bottom: 2px;
+            cursor: pointer;
+            transition: border-color .2s
+        }
+        
+        .sec-action:hover {
+            border-color: var(--terracotta)
+        }
+        /* STAT CARDS */
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 40px
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(45, 31, 14, 0.08)
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--terracotta);
+            opacity: 0;
+            transition: opacity .2s
+        }
+        
+        .stat-card:hover::before {
+            opacity: 1
+        }
+        
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(201, 123, 90, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px
+        }
+        
+        .stat-icon svg {
+            stroke: var(--terracotta);
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--brown);
+            line-height: 1;
+            margin-bottom: 4px
+        }
+        
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--brown-light);
+            font-weight: 500;
+            letter-spacing: 0.04em
+        }
+        
+        .stat-delta {
+            position: absolute;
+            top: 20px;
+            right: 16px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--green-dark);
+            background: var(--green-bg);
+            padding: 3px 8px;
+            border-radius: 99px
+        }
+        
+        .stat-delta.neg {
+            color: var(--red);
+            background: var(--red-bg)
+        }
+        /* GREETING BAND */
+        
+        .greeting-band {
+            background: linear-gradient(135deg, var(--espresso) 0%, #2D1A0A 100%);
+            border-radius: 14px;
+            padding: 26px 32px;
+            margin-bottom: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(201, 123, 90, 0.2);
+            position: relative;
+            overflow: hidden
+        }
+        
+        .greeting-band::before {
+            content: 'ClientFlow.';
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.025);
+            position: absolute;
+            right: -10px;
+            bottom: -12px;
+            line-height: 1;
+            pointer-events: none
+        }
+        
+        .gb-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 4px
+        }
+        
+        .gb-text h2 em {
+            color: var(--terracotta);
+            font-style: italic
+        }
+        
+        .gb-text p {
+            font-size: 0.78rem;
+            color: rgba(245, 237, 227, 0.5)
+        }
+        
+        .gb-actions {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 1
+        }
+        
+        .btn-light {
+            background: rgba(245, 237, 227, 0.09);
+            border: 1px solid rgba(245, 237, 227, 0.18);
+            color: var(--cream);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .btn-light:hover {
+            background: rgba(245, 237, 227, 0.15)
+        }
+        
+        .btn-terra {
+            background: var(--terracotta);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .btn-terra:hover {
+            background: var(--terra-dark)
+        }
+        
+        .btn-terra svg,
+        .btn-light svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        /* PROJECTS */
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 40px
+        }
+        
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            position: relative
+        }
+        
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(45, 31, 14, 0.1)
+        }
+        
+        .pc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px
+        }
+        
+        .pc-init {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: .95rem;
+            color: var(--white);
+            font-weight: 700;
+            flex-shrink: 0
+        }
+        
+        .pc-init.alt {
+            background: var(--espresso)
+        }
+        
+        .pc-init.alt2 {
+            background: var(--brown-mid)
+        }
+        
+        .status-pill {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 99px
+        }
+        
+        .sp-active {
+            background: rgba(92, 158, 106, 0.12);
+            color: var(--green-dark)
+        }
+        
+        .sp-review {
+            background: rgba(201, 123, 90, 0.12);
+            color: var(--terra-dark)
+        }
+        
+        .sp-hold {
+            background: rgba(107, 74, 48, 0.1);
+            color: var(--brown-mid)
+        }
+        
+        .sp-done {
+            background: rgba(92, 158, 106, 0.12);
+            color: var(--green-dark)
+        }
+        
+        .pc-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 3px;
+            line-height: 1.3
+        }
+        
+        .pc-client {
+            font-size: 0.72rem;
+            color: var(--brown-light);
+            font-weight: 500;
+            margin-bottom: 18px
+        }
+        
+        .milestones {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 18px
+        }
+        
+        .ms-row {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+        
+        .ms-label {
+            font-size: 0.67rem;
+            color: var(--brown-mid);
+            width: 90px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+        
+        .ms-track {
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border-radius: 0;
+            position: relative
+        }
+        
+        .ms-fill {
+            height: 100%;
+            background: var(--terracotta);
+            position: relative
+        }
+        
+        .ms-fill.done {
+            background: var(--green)
+        }
+        
+        .ms-fill::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -4px;
+            width: 10px;
+            height: 10px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            border: 2px solid var(--card)
+        }
+        
+        .ms-fill.done::after {
+            background: var(--green)
+        }
+        
+        .ms-fill.zero::after {
+            display: none
+        }
+        
+        .ms-pct {
+            font-size: 0.63rem;
+            color: var(--brown-light);
+            font-weight: 600;
+            width: 26px;
+            text-align: right;
+            flex-shrink: 0
+        }
+        
+        .pc-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border)
+        }
+        
+        .pc-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--brown)
+        }
+        
+        .pc-amount small {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.66rem;
+            color: var(--brown-light);
+            font-weight: 400;
+            display: block
+        }
+        
+        .pc-due {
+            font-size: 0.68rem;
+            color: var(--brown-light);
+            font-weight: 500
+        }
+        
+        .pc-due.overdue {
+            color: var(--red);
+            font-weight: 600
+        }
+        
+        .add-card {
+            border-style: dashed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: transparent;
+            min-height: 210px
+        }
+        
+        .add-card:hover {
+            background: rgba(201, 123, 90, 0.04);
+            border-color: var(--terracotta)
+        }
+        
+        .add-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(201, 123, 90, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .add-icon svg {
+            stroke: var(--terracotta);
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .add-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--terracotta)
+        }
+        
+        .add-sub {
+            font-size: 0.68rem;
+            color: var(--brown-light)
+        }
+        /* TABLES */
+        
+        .tbl {
+            width: 100%;
+            border-collapse: collapse
+        }
+        
+        .tbl th {
+            font-size: 0.67rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brown-light);
+            font-weight: 600;
+            padding: 0 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border)
+        }
+        
+        .tbl td {
+            padding: 14px 16px;
+            font-size: 0.82rem;
+            color: var(--brown);
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle
+        }
+        
+        .tbl tr:last-child td {
+            border-bottom: none
+        }
+        
+        .tbl tr:hover td {
+            background: rgba(201, 123, 90, 0.03)
+        }
+        
+        .tbl-name {
+            font-weight: 600;
+            color: var(--brown)
+        }
+        
+        .tbl-sub {
+            font-size: 0.68rem;
+            color: var(--brown-light);
+            margin-top: 2px
+        }
+        
+        .tbl-mono {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 0.95rem
+        }
+        /* BADGES */
+        
+        .badge {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 99px
+        }
+        
+        .b-paid {
+            background: var(--green-bg);
+            color: var(--green-dark)
+        }
+        
+        .b-due {
+            background: rgba(201, 123, 90, 0.12);
+            color: var(--terra-dark)
+        }
+        
+        .b-overdue {
+            background: var(--red-bg);
+            color: var(--red)
+        }
+        
+        .b-active {
+            background: var(--green-bg);
+            color: var(--green-dark)
+        }
+        
+        .b-hold {
+            background: rgba(107, 74, 48, 0.1);
+            color: var(--brown-mid)
+        }
+        
+        .b-review {
+            background: rgba(201, 123, 90, 0.12);
+            color: var(--terra-dark)
+        }
+        
+        .b-done {
+            background: var(--green-bg);
+            color: var(--green-dark)
+        }
+        /* AVATAR CIRCLE */
+        
+        .av {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--white);
+            font-weight: 700;
+            flex-shrink: 0
+        }
+        
+        .av-t {
+            background: var(--terracotta)
+        }
+        
+        .av-e {
+            background: var(--espresso)
+        }
+        
+        .av-m {
+            background: var(--brown-mid)
+        }
+        
+        .av-g {
+            background: var(--green)
+        }
+        /* CLIENT CARDS */
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .client-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .client-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px rgba(45, 31, 14, 0.09)
+        }
+        
+        .cc-top {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 18px
+        }
+        
+        .cc-av {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            font-weight: 700;
+            flex-shrink: 0
+        }
+        
+        .cc-info .cc-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 2px
+        }
+        
+        .cc-info .cc-biz {
+            font-size: 0.72rem;
+            color: var(--brown-light)
+        }
+        
+        .cc-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border)
+        }
+        
+        .cc-stat .cc-sv {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brown)
+        }
+        
+        .cc-stat .cc-sl {
+            font-size: 0.67rem;
+            color: var(--brown-light);
+            font-weight: 500
+        }
+        
+        .cc-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px
+        }
+        
+        .cc-btn {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--brown-mid);
+            transition: all .2s;
+            font-family: 'Inter', sans-serif
+        }
+        
+        .cc-btn.primary {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: var(--white)
+        }
+        
+        .cc-btn:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta)
+        }
+        
+        .cc-btn.primary:hover {
+            background: var(--terra-dark)
+        }
+        /* INVOICE DETAIL */
+        
+        .inv-filter-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+            align-items: center
+        }
+        
+        .filter-tab {
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--brown-mid);
+            transition: all .2s;
+            font-family: 'Inter', sans-serif
+        }
+        
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: var(--white)
+        }
+        
+        .inv-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px
+        }
+        
+        .inv-sum-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 22px
+        }
+        
+        .inv-sum-v {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 4px
+        }
+        
+        .inv-sum-l {
+            font-size: 0.72rem;
+            color: var(--brown-light);
+            font-weight: 500
+        }
+        /* PROGRESS BAR (big) */
+        
+        .progress-bar-wrap {
+            background: var(--border);
+            border-radius: 0;
+            height: 4px;
+            margin-top: 8px
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--terracotta);
+            border-radius: 0
+        }
+        /* PAYMENT METHODS */
+        
+        .pay-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px
+        }
+        
+        .pay-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            position: relative;
+            cursor: pointer;
+            transition: all .2s
+        }
+        
+        .pay-card:hover {
+            border-color: var(--terracotta)
+        }
+        
+        .pay-card.selected {
+            border-color: var(--terracotta);
+            background: rgba(201, 123, 90, 0.04)
+        }
+        
+        .pay-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(201, 123, 90, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px
+        }
+        
+        .pay-card-icon svg {
+            stroke: var(--terracotta);
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .pay-card-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 2px
+        }
+        
+        .pay-card-sub {
+            font-size: 0.7rem;
+            color: var(--brown-light)
+        }
+        
+        .pay-checkmark {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .2s
+        }
+        
+        .pay-card.selected .pay-checkmark {
+            opacity: 1
+        }
+        
+        .pay-checkmark svg {
+            stroke: white;
+            width: 11px;
+            height: 11px;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        /* FILES */
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px
+        }
+        
+        .file-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .file-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(45, 31, 14, 0.08)
+        }
+        
+        .file-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 1.3rem
+        }
+        
+        .fi-fig {
+            background: rgba(201, 123, 90, 0.1)
+        }
+        
+        .fi-pdf {
+            background: rgba(168, 68, 68, 0.1)
+        }
+        
+        .fi-zip {
+            background: rgba(107, 74, 48, 0.1)
+        }
+        
+        .fi-img {
+            background: rgba(92, 158, 106, 0.1)
+        }
+        
+        .file-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+        
+        .file-meta {
+            font-size: 0.67rem;
+            color: var(--brown-light)
+        }
+        
+        .file-project {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.63rem;
+            font-weight: 600;
+            color: var(--terracotta);
+            background: rgba(201, 123, 90, 0.1);
+            padding: 2px 8px;
+            border-radius: 99px
+        }
+        
+        .upload-drop {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all .2s;
+            margin-bottom: 32px
+        }
+        
+        .upload-drop:hover {
+            border-color: var(--terracotta);
+            background: rgba(201, 123, 90, 0.03)
+        }
+        
+        .upload-drop svg {
+            stroke: var(--brown-light);
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .upload-drop p {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--brown-mid)
+        }
+        
+        .upload-drop small {
+            font-size: 0.72rem;
+            color: var(--brown-light)
+        }
+        /* SETTINGS */
+        
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 28px
+        }
+        
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+        
+        .sn-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--brown-mid);
+            cursor: pointer;
+            transition: background .15s;
+            border: none;
+            background: transparent;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            width: 100%
+        }
+        
+        .sn-item:hover {
+            background: var(--blush)
+        }
+        
+        .sn-item.active {
+            background: rgba(201, 123, 90, 0.12);
+            color: var(--terracotta);
+            font-weight: 600
+        }
+        
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px
+        }
+        
+        .settings-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px
+        }
+        
+        .ss-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 6px
+        }
+        
+        .ss-sub {
+            font-size: 0.78rem;
+            color: var(--brown-light);
+            margin-bottom: 24px
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+        
+        .form-group.full {
+            grid-column: 1/-1
+        }
+        
+        label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--brown-mid);
+            letter-spacing: 0.04em
+        }
+        
+        input,
+        textarea,
+        select {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            color: var(--brown);
+            font-family: 'Inter', sans-serif;
+            transition: border-color .2s;
+            outline: none;
+            width: 100%
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--terracotta)
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 90px
+        }
+        
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border)
+        }
+        
+        .toggle-row:last-child {
+            border-bottom: none
+        }
+        
+        .toggle-info .tg-label {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--brown);
+            margin-bottom: 2px
+        }
+        
+        .toggle-info .tg-desc {
+            font-size: 0.72rem;
+            color: var(--brown-light)
+        }
+        
+        .toggle {
+            width: 44px;
+            height: 24px;
+            border-radius: 99px;
+            background: var(--border);
+            position: relative;
+            cursor: pointer;
+            transition: background .2s;
+            flex-shrink: 0
+        }
+        
+        .toggle.on {
+            background: var(--terracotta)
+        }
+        
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: transform .2s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2)
+        }
+        
+        .toggle.on::after {
+            transform: translateX(20px)
+        }
+        /* ACTIVITY PANEL */
+        
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none
+        }
+        
+        .act-line {
+            position: absolute;
+            left: 15px;
+            top: 38px;
+            bottom: -12px;
+            width: 1px;
+            background: var(--border)
+        }
+        
+        .activity-item:last-child .act-line {
+            display: none
+        }
+        
+        .act-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(201, 123, 90, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1
+        }
+        
+        .act-icon svg {
+            stroke: var(--terracotta);
+            width: 13px;
+            height: 13px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .act-icon.gi {
+            background: var(--green-bg)
+        }
+        
+        .act-icon.gi svg {
+            stroke: var(--green)
+        }
+        
+        .act-text {
+            font-size: 0.79rem;
+            color: var(--brown);
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 2px
+        }
+        
+        .act-text strong {
+            color: var(--terracotta)
+        }
+        
+        .act-time {
+            font-size: 0.66rem;
+            color: var(--brown-light)
+        }
+        /* BOTTOM ROW */
+        
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px
+        }
+        /* WATERMARK */
+        
+        .watermark {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            font-style: italic;
+            color: rgba(201, 123, 90, 0.04);
+            position: fixed;
+            bottom: -20px;
+            right: -10px;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+            z-index: 0
+        }
+        /* FAB */
+        
+        .fab {
+            position: fixed;
+            bottom: 32px;
+            right: 36px;
+            width: 50px;
+            height: 50px;
+            background: var(--espresso);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(26, 18, 8, 0.3);
+            transition: transform .2s, box-shadow .2s;
+            border: none;
+            z-index: 90
+        }
+        
+        .fab:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 36px rgba(201, 123, 90, 0.28)
+        }
+        
+        .fab svg {
+            stroke: var(--terracotta);
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        /* MODAL */
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 18, 8, 0.6);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px)
+        }
+        
+        .modal-overlay.open {
+            display: flex
+        }
+        
+        .modal {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 36px;
+            width: 540px;
+            max-width: 92vw;
+            border: 1px solid var(--border);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--blush);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s
+        }
+        
+        .modal-close:hover {
+            background: var(--border)
+        }
+        
+        .modal-close svg {
+            stroke: var(--brown-mid);
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .modal-eyebrow {
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 6px
+        }
+        
+        .modal-sub {
+            font-size: 0.8rem;
+            color: var(--brown-light);
+            margin-bottom: 28px
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border)
+        }
+        /* CHART BAR */
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 120px;
+            padding-top: 10px
+        }
+        
+        .chart-bar-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex: 1
+        }
+        
+        .chart-bar {
+            width: 100%;
+            background: var(--terracotta);
+            border-radius: 4px 4px 0 0;
+            opacity: 0.7;
+            transition: opacity .2s;
+            min-width: 0
+        }
+        
+        .chart-bar:hover {
+            opacity: 1
+        }
+        
+        .chart-bar.this {
+            opacity: 1
+        }
+        
+        .chart-month {
+            font-size: 0.62rem;
+            color: var(--brown-light);
+            font-weight: 500
+        }
+        
+        .chart-val {
+            font-size: 0.65rem;
+            color: var(--brown-mid);
+            font-weight: 600
+        }
+        /* EMPTY STATE */
+        
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            gap: 14px;
+            text-align: center
+        }
+        
+        .empty-state svg {
+            stroke: var(--border);
+            width: 48px;
+            height: 48px;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--brown-mid)
+        }
+        
+        .empty-state p {
+            font-size: 0.78rem;
+            color: var(--brown-light)
+        }
+        /* SEARCH BAR */
+        
+        .search-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 16px;
+            flex: 1;
+            max-width: 320px;
+            transition: border-color .2s
+        }
+        
+        .search-field:focus-within {
+            border-color: var(--terracotta)
+        }
+        
+        .search-field svg {
+            stroke: var(--brown-light);
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0
+        }
+        
+        .search-field input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.82rem;
+            color: var(--brown);
+            font-family: 'Inter', sans-serif;
+            width: 100%
+        }
+        /* TOOLTIP / WHATSAPP CTA */
+        
+        .wa-bar {
+            background: var(--espresso);
+            border-radius: 10px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            border: 1px solid rgba(201, 123, 90, 0.2)
+        }
+        
+        .wa-bar-txt {
+            font-size: 0.8rem;
+            color: rgba(245, 237, 227, 0.7)
+        }
+        
+        .wa-bar-txt strong {
+            color: var(--cream)
+        }
+        
+        .wa-btn {
+            background: #25D366;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity .2s
+        }
+        
+        .wa-btn:hover {
+            opacity: .9
+        }
+        /* PROFILE IN SETTINGS */
+        
+        .profile-av-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px
+        }
+        
+        .profile-av-big {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 700;
+            flex-shrink: 0
+        }
+        
+        .profile-av-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brown)
+        }
+        
+        .profile-av-info p {
+            font-size: 0.75rem;
+            color: var(--brown-light);
+            margin-top: 2px
+        }
+        
+        .profile-av-info .btn {
+            margin-top: 8px
+        }
+        /* RAZORPAY MOCK */
+        
+        .razorpay-mock {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            margin-top: 16px
+        }
+        
+        .rzp-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border)
+        }
+        
+        .rzp-logo {
+            font-weight: 800;
+            color: #2D72D9;
+            font-size: 1.1rem
+        }
+        
+        .rzp-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brown)
+        }
+        
+        .rzp-label {
+            font-size: 0.72rem;
+            color: var(--brown-light)
+        }
+        
+        .rzp-methods {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap
+        }
+        
+        .rzp-method {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--brown-mid);
+            transition: all .2s;
+            font-family: 'Inter', sans-serif
+        }
+        
+        .rzp-method.active {
+            border-color: #2D72D9;
+            color: #2D72D9;
+            background: rgba(45, 114, 217, 0.06)
+        }
+        /* ══════════════════════════════════ RESPONSIVE MEDIA QUERIES ══════════════════════════════════ */
+        
+        @media (max-width: 1024px) {
+            .stats-row,
+            .projects-grid,
+            .clients-grid,
+            .pay-cards,
+            .files-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Toggle Sidebar Visibility */
+            .sidebar {
+                position: fixed;
+                left: -240px;
+                transition: left 0.3s ease;
+                z-index: 199;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            .sidebar.mobile-open {
+                left: 0;
+            }
+            .main {
+                margin-left: 0 !important;
+                padding: 24px 16px !important;
+            }
+            /* Structural Adjustments */
+            .stats-row,
+            .projects-grid,
+            .clients-grid,
+            .pay-cards,
+            .files-grid,
+            .inv-summary,
+            .bottom-row {
+                grid-template-columns: 1fr !important;
+                gap: 16px;
+            }
+            .pg-hd-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .pg-hd-row style,
+            .pg-hd-row div {
+                width: 100%;
+            }
+            .search-field {
+                max-width: 100% !important;
+            }
+            .greeting-band {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .gb-actions {
+                width: 100%;
+            }
+            .gb-actions button {
+                flex: 1;
+                justify-content: center;
+            }
+            /* Table Horizontal Scrolling */
+            .card[style*="padding:0"],
+            .card {
+                overflow-x: auto;
+            }
+            .tbl {
+                min-width: 600px;
+            }
+            /* Hamburger Menu Button */
+            .menu-toggle {
+                display: flex !important;
+            }
+            .settings-layout {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        /* Hide toggle by default on desktop */
+        
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        .menu-toggle svg {
+            stroke: var(--cream);
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <!-- NAV -->
+        <nav>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <!-- Add this button -->
+                <button class="menu-toggle" onclick="toggleMobileSidebar()">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+                <div class="nav-logo" onclick="navigate('dashboard')">Client<span>Flow.</span></div>
+            </div>
+
+            < <div class="nav-right">
+                <div class="nav-search">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Search anything…</span>
+                </div>
+                <div class="nav-bell">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="nav-avatar">K</div>
+                </div>
+        </nav>
+
+        <div class="layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Main</div>
+                    <button class="sidebar-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <svg class="si-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span class="si-label">Dashboard</span>
+    </button>
+                    <button class="sidebar-item" data-page="projects" onclick="navigate('projects')">
+      <svg class="si-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="si-label">Projects</span>
+      <span class="sidebar-badge">5</span>
+    </button>
+                    <button class="sidebar-item" data-page="clients" onclick="navigate('clients')">
+      <svg class="si-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="si-label">Clients</span>
+    </button>
+                </div>
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Billing</div>
+                    <button class="sidebar-item" data-page="invoices" onclick="navigate('invoices')">
+      <svg class="si-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <span class="si-label">Invoices</span>
+      <span class="sidebar-badge">2</span>
+    </button>
+                    <button class="sidebar-item" data-page="payments" onclick="navigate('payments')">
+      <svg class="si-icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="si-label">Payments</span>
+    </button>
+                </div>
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Workspace</div>
+                    <button class="sidebar-item" data-page="files" onclick="navigate('files')">
+      <svg class="si-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="si-label">Files</span>
+    </button>
+                    <button class="sidebar-item" data-page="settings" onclick="navigate('settings')">
+      <svg class="si-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      <span class="si-label">Settings</span>
+    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN -->
+            <main class="main">
+
+                <!-- ══════════════════════════════════ DASHBOARD ══════════════════════════════════ -->
+                <div class="page active" id="page-dashboard">
+                    <div class="pg-hd">
+                        <div class="pg-eyebrow">Admin Dashboard</div>
+                        <h1 class="pg-title">Good morning, <em>Kunaal.</em></h1>
+                        <p class="pg-sub">You have 2 pending payments and 1 project nearing deadline.</p>
+                    </div>
+
+                    <div class="greeting-band">
+                        <div class="gb-text">
+                            <h2>3 clients waiting. <em>Get paid first.</em></h2>
+                            <p>Radhika's payment has been pending for 5 days — send a reminder now.</p>
+                        </div>
+                        <div class="gb-actions">
+                            <button class="btn-light">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Send Reminder
+      </button>
+                            <button class="btn-terra" onclick="openModal('modal-new-project')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Project
+      </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                            <div class="stat-delta">+2 this month</div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Active Clients</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                            <div class="stat-delta">5 active</div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Total Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                            <div class="stat-delta">↑ ₹24k</div>
+                            <div class="stat-value">₹1.4L</div>
+                            <div class="stat-label">Revenue This Month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                            <div class="stat-delta neg">Due now</div>
+                            <div class="stat-value">₹48k</div>
+                            <div class="stat-label">Pending Payments</div>
+                        </div>
+                    </div>
+
+                    <div class="sec-hd">
+                        <h2 class="sec-title">Active Projects</h2><a class="sec-action" onclick="navigate('projects')">View all →</a></div>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init">RM</div><span class="status-pill sp-active">Active</span></div>
+                            <div class="pc-name">E-commerce Redesign</div>
+                            <div class="pc-client">Radhika Mehta · Boutique Brand</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Discovery</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">UI Design</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Development</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:68%"></div>
+                                    </div><span class="ms-pct">68%</span></div>
+                                <div class="ms-row"><span class="ms-label">Launch</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill zero" style="width:0%"></div>
+                                    </div><span class="ms-pct">0%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹35,000 <small>of ₹60,000 paid</small></div><span class="pc-due overdue">Due Jun 25</span></div>
+                        </div>
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init alt">AS</div><span class="status-pill sp-review">In Review</span></div>
+                            <div class="pc-name">SaaS Landing Page</div>
+                            <div class="pc-client">Arjun Sharma · FinTech Startup</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Wireframes</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Design</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Dev Handoff</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:90%"></div>
+                                    </div><span class="ms-pct">90%</span></div>
+                                <div class="ms-row"><span class="ms-label">Revision</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:20%"></div>
+                                    </div><span class="ms-pct">20%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹28,000 <small>of ₹28,000 paid</small></div><span class="pc-due">Due Jul 10</span></div>
+                        </div>
+                        <div class="project-card add-card" onclick="openModal('modal-new-project')">
+                            <div class="add-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                            <div class="add-label">Add New Project</div>
+                            <div class="add-sub">Onboard a client in 2 minutes</div>
+                        </div>
+                    </div>
+
+                    <div class="bottom-row">
+                        <div class="card">
+                            <div class="sec-hd" style="margin-bottom:18px">
+                                <h2 class="sec-title" style="font-size:1.1rem">Recent Invoices</h2><a class="sec-action" onclick="navigate('invoices')">View all →</a></div>
+                            <table class="tbl">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="tbl-name">Milestone 3 — Dev</div>
+                                            <div class="tbl-sub">Radhika Mehta</div>
+                                        </td>
+                                        <td class="tbl-mono">₹18,000</td>
+                                        <td><span class="badge b-overdue">Overdue</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tbl-name">Final Delivery</div>
+                                            <div class="tbl-sub">Arjun Sharma</div>
+                                        </td>
+                                        <td class="tbl-mono">₹12,000</td>
+                                        <td><span class="badge b-due">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tbl-name">UI Design Phase</div>
+                                            <div class="tbl-sub">Arjun Sharma</div>
+                                        </td>
+                                        <td class="tbl-mono">₹16,000</td>
+                                        <td><span class="badge b-paid">Paid</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tbl-name">Discovery</div>
+                                            <div class="tbl-sub">Radhika Mehta</div>
+                                        </td>
+                                        <td class="tbl-mono">₹8,000</td>
+                                        <td><span class="badge b-paid">Paid</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card">
+                            <div class="sec-hd" style="margin-bottom:18px">
+                                <h2 class="sec-title" style="font-size:1.1rem">Recent Activity</h2>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="act-line"></div>
+                                    <div class="act-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                                    <div>
+                                        <div class="act-text"><strong>Invoice overdue</strong> — Radhika Mehta hasn't paid ₹18,000</div>
+                                        <div class="act-time">3 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="act-line"></div>
+                                    <div class="act-icon gi"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                    <div>
+                                        <div class="act-text"><strong>Payment received</strong> — Arjun Sharma paid ₹16,000</div>
+                                        <div class="act-time">Yesterday, 4:22 PM</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="act-line"></div>
+                                    <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+                                    <div>
+                                        <div class="act-text"><strong>File uploaded</strong> — Homepage_v3_final.fig to E-commerce Redesign</div>
+                                        <div class="act-time">Jun 18, 11:00 AM</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="act-icon gi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                                    <div>
+                                        <div class="act-text"><strong>New client</strong> — Priya Nair joined the portal</div>
+                                        <div class="act-time">Jun 17, 2:15 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ PROJECTS ══════════════════════════════════ -->
+                <div class="page" id="page-projects">
+                    <div class="pg-hd-row">
+                        <div>
+                            <div class="pg-eyebrow">Project Board</div>
+                            <h1 class="pg-title">Your <em>Projects.</em></h1>
+                            <p class="pg-sub">5 active · 7 completed · ₹4.2L total billed</p>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search projects…"></div>
+                            <button class="btn btn-primary" onclick="openModal('modal-new-project')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Project
+      </button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:8px;margin-bottom:28px">
+                        <button class="filter-tab active">All Projects</button>
+                        <button class="filter-tab">Active</button>
+                        <button class="filter-tab">In Review</button>
+                        <button class="filter-tab">Completed</button>
+                        <button class="filter-tab">On Hold</button>
+                    </div>
+
+                    <div class="projects-grid" style="grid-template-columns:repeat(3,1fr)">
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init">RM</div><span class="status-pill sp-active">Active</span></div>
+                            <div class="pc-name">E-commerce Redesign</div>
+                            <div class="pc-client">Radhika Mehta · Boutique Brand</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Discovery</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">UI Design</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Development</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:68%"></div>
+                                    </div><span class="ms-pct">68%</span></div>
+                                <div class="ms-row"><span class="ms-label">Launch</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill zero" style="width:0%"></div>
+                                    </div><span class="ms-pct">0%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹35,000 <small>of ₹60,000 paid</small></div><span class="pc-due overdue">Due Jun 25</span></div>
+                        </div>
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init alt">AS</div><span class="status-pill sp-review">In Review</span></div>
+                            <div class="pc-name">SaaS Landing Page</div>
+                            <div class="pc-client">Arjun Sharma · FinTech</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Wireframes</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Design</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Dev Handoff</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:90%"></div>
+                                    </div><span class="ms-pct">90%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹28,000 <small>fully paid</small></div><span class="pc-due">Due Jul 10</span></div>
+                        </div>
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init alt2">PN</div><span class="status-pill sp-active">Active</span></div>
+                            <div class="pc-name">Brand Identity Kit</div>
+                            <div class="pc-client">Priya Nair · D2C Skincare</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Brief</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Moodboard</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:50%"></div>
+                                    </div><span class="ms-pct">50%</span></div>
+                                <div class="ms-row"><span class="ms-label">Final Assets</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill zero" style="width:0%"></div>
+                                    </div><span class="ms-pct">0%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹0 <small>of ₹22,000 paid</small></div><span class="pc-due">Due Jul 25</span></div>
+                        </div>
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init">VK</div><span class="status-pill sp-hold">On Hold</span></div>
+                            <div class="pc-name">Portfolio Website</div>
+                            <div class="pc-client">Vikram Kapoor · Architect</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">Discovery</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                                <div class="ms-row"><span class="ms-label">Design</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill" style="width:30%"></div>
+                                    </div><span class="ms-pct">30%</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹10,000 <small>of ₹35,000 paid</small></div><span class="pc-due">On hold</span></div>
+                        </div>
+                        <div class="project-card">
+                            <div class="pc-top">
+                                <div class="pc-init alt">NK</div><span class="status-pill sp-done">Completed</span></div>
+                            <div class="pc-name">Cafe Website</div>
+                            <div class="pc-client">Relax Point Cafe · Local</div>
+                            <div class="milestones">
+                                <div class="ms-row"><span class="ms-label">All Phases</span>
+                                    <div class="ms-track">
+                                        <div class="ms-fill done" style="width:100%"></div>
+                                    </div><span class="ms-pct">Done</span></div>
+                            </div>
+                            <div class="pc-footer">
+                                <div class="pc-amount">₹18,000 <small>fully paid</small></div><span class="pc-due" style="color:var(--green-dark)">Delivered ✓</span></div>
+                        </div>
+                        <div class="project-card add-card" onclick="openModal('modal-new-project')">
+                            <div class="add-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                            <div class="add-label">Add New Project</div>
+                            <div class="add-sub">Onboard a client in 2 minutes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ CLIENTS ══════════════════════════════════ -->
+                <div class="page" id="page-clients">
+                    <div class="pg-hd-row">
+                        <div>
+                            <div class="pg-eyebrow">Client Directory</div>
+                            <h1 class="pg-title">Your <em>Clients.</em></h1>
+                            <p class="pg-sub">8 active relationships · ₹2.8L lifetime value</p>
+                        </div>
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Search clients…"></div>
+                            <button class="btn btn-primary" onclick="openModal('modal-new-client')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Client
+      </button>
+                        </div>
+                    </div>
+
+                    <div class="clients-grid">
+                        <div class="client-card">
+                            <div class="cc-top">
+                                <div class="cc-av av-t" style="border-radius:12px;width:48px;height:48px;font-size:1.1rem">RM</div>
+                                <div class="cc-info">
+                                    <div class="cc-name">Radhika Mehta</div>
+                                    <div class="cc-biz">Boutique Brand · radhika@brand.in</div>
+                                </div>
+                            </div>
+                            <div class="cc-stats">
+                                <div class="cc-stat">
+                                    <div class="cc-sv">2</div>
+                                    <div class="cc-sl">Projects</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹60k</div>
+                                    <div class="cc-sl">Total Value</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹35k</div>
+                                    <div class="cc-sl">Paid</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">Active</div>
+                                    <div class="cc-sl">Status</div>
+                                </div>
+                            </div>
+                            <div class="cc-actions">
+                                <button class="cc-btn">View Portal</button>
+                                <button class="cc-btn primary">Send Invoice</button>
+                            </div>
+                        </div>
+                        <div class="client-card">
+                            <div class="cc-top">
+                                <div class="cc-av av-e" style="border-radius:12px;width:48px;height:48px;font-size:1.1rem">AS</div>
+                                <div class="cc-info">
+                                    <div class="cc-name">Arjun Sharma</div>
+                                    <div class="cc-biz">FinTech Startup · arjun@finstack.io</div>
+                                </div>
+                            </div>
+                            <div class="cc-stats">
+                                <div class="cc-stat">
+                                    <div class="cc-sv">1</div>
+                                    <div class="cc-sl">Project</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹28k</div>
+                                    <div class="cc-sl">Total Value</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹28k</div>
+                                    <div class="cc-sl">Paid</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">Review</div>
+                                    <div class="cc-sl">Status</div>
+                                </div>
+                            </div>
+                            <div class="cc-actions">
+                                <button class="cc-btn">View Portal</button>
+                                <button class="cc-btn primary">Send Invoice</button>
+                            </div>
+                        </div>
+                        <div class="client-card">
+                            <div class="cc-top">
+                                <div class="cc-av av-m" style="border-radius:12px;width:48px;height:48px;font-size:1.1rem">PN</div>
+                                <div class="cc-info">
+                                    <div class="cc-name">Priya Nair</div>
+                                    <div class="cc-biz">D2C Skincare · priya@glow.co</div>
+                                </div>
+                            </div>
+                            <div class="cc-stats">
+                                <div class="cc-stat">
+                                    <div class="cc-sv">1</div>
+                                    <div class="cc-sl">Project</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹22k</div>
+                                    <div class="cc-sl">Total Value</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹0</div>
+                                    <div class="cc-sl">Paid</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">New</div>
+                                    <div class="cc-sl">Status</div>
+                                </div>
+                            </div>
+                            <div class="cc-actions">
+                                <button class="cc-btn">View Portal</button>
+                                <button class="cc-btn primary">Send Invoice</button>
+                            </div>
+                        </div>
+                        <div class="client-card">
+                            <div class="cc-top">
+                                <div class="cc-av av-t" style="border-radius:12px;width:48px;height:48px;font-size:1.1rem">VK</div>
+                                <div class="cc-info">
+                                    <div class="cc-name">Vikram Kapoor</div>
+                                    <div class="cc-biz">Architecture Studio · vk@kapoor.in</div>
+                                </div>
+                            </div>
+                            <div class="cc-stats">
+                                <div class="cc-stat">
+                                    <div class="cc-sv">1</div>
+                                    <div class="cc-sl">Project</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹35k</div>
+                                    <div class="cc-sl">Total Value</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹10k</div>
+                                    <div class="cc-sl">Paid</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">Hold</div>
+                                    <div class="cc-sl">Status</div>
+                                </div>
+                            </div>
+                            <div class="cc-actions">
+                                <button class="cc-btn">View Portal</button>
+                                <button class="cc-btn primary">Send Invoice</button>
+                            </div>
+                        </div>
+                        <div class="client-card">
+                            <div class="cc-top">
+                                <div class="cc-av av-g" style="border-radius:12px;width:48px;height:48px;font-size:1.1rem">NK</div>
+                                <div class="cc-info">
+                                    <div class="cc-name">Neeraj Kumar</div>
+                                    <div class="cc-biz">Relax Point Cafe · neeraj@cafe.in</div>
+                                </div>
+                            </div>
+                            <div class="cc-stats">
+                                <div class="cc-stat">
+                                    <div class="cc-sv">1</div>
+                                    <div class="cc-sl">Project</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹18k</div>
+                                    <div class="cc-sl">Total Value</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">₹18k</div>
+                                    <div class="cc-sl">Paid</div>
+                                </div>
+                                <div class="cc-stat">
+                                    <div class="cc-sv">Done</div>
+                                    <div class="cc-sl">Status</div>
+                                </div>
+                            </div>
+                            <div class="cc-actions">
+                                <button class="cc-btn">View Portal</button>
+                                <button class="cc-btn">Re-engage</button>
+                            </div>
+                        </div>
+                        <!-- Add client -->
+                        <div class="client-card" style="border-style:dashed;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;min-height:220px" onclick="openModal('modal-new-client')">
+                            <div class="add-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                            <div class="add-label">Invite New Client</div>
+                            <div class="add-sub">Send a portal invite via email</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ INVOICES ══════════════════════════════════ -->
+                <div class="page" id="page-invoices">
+                    <div class="pg-hd-row">
+                        <div>
+                            <div class="pg-eyebrow">Billing</div>
+                            <h1 class="pg-title">Invoices &amp; <em>Payments.</em></h1>
+                            <p class="pg-sub">₹30,000 outstanding · ₹1.1L collected this month</p>
+                        </div>
+                        <div style="display:flex;gap:10px">
+                            <button class="btn btn-ghost">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        Export
+      </button>
+                            <button class="btn btn-primary" onclick="openModal('modal-new-invoice')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Invoice
+      </button>
+                        </div>
+                    </div>
+
+                    <div class="inv-summary">
+                        <div class="inv-sum-card">
+                            <div class="inv-sum-v">₹1,10,000</div>
+                            <div class="inv-sum-l">Total Collected</div>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:78%"></div>
+                            </div>
+                        </div>
+                        <div class="inv-sum-card">
+                            <div class="inv-sum-v" style="color:var(--terra-dark)">₹30,000</div>
+                            <div class="inv-sum-l">Awaiting Payment</div>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:22%;background:var(--terracotta)"></div>
+                            </div>
+                        </div>
+                        <div class="inv-sum-card">
+                            <div class="inv-sum-v" style="color:var(--red)">₹18,000</div>
+                            <div class="inv-sum-l">Overdue</div>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:13%;background:var(--red)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wa-bar">
+                        <span class="wa-bar-txt"><strong>Radhika Mehta's</strong> ₹18,000 invoice is 3 days overdue. Send an auto-escalation reminder?</span>
+                        <button class="wa-btn">
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:white;stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      WhatsApp Reminder
+    </button>
+                    </div>
+
+                    <div class="inv-filter-row">
+                        <button class="filter-tab active">All</button>
+                        <button class="filter-tab">Pending</button>
+                        <button class="filter-tab">Paid</button>
+                        <button class="filter-tab">Overdue</button>
+                    </div>
+
+                    <div class="card" style="padding:0">
+                        <table class="tbl">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Client</th>
+                                    <th>Project</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">#INV-008</div>
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:10px">
+                                            <div class="av av-t" style="width:30px;height:30px;font-size:.75rem">RM</div><span>Radhika Mehta</span></div>
+                                    </td>
+                                    <td>E-commerce Redesign</td>
+                                    <td class="tbl-mono">₹18,000</td>
+                                    <td style="color:var(--red);font-weight:600;font-size:.8rem">Jun 25 (Overdue)</td>
+                                    <td><span class="badge b-overdue">Overdue</span></td>
+                                    <td><button class="btn btn-sm btn-primary">Send Reminder</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">#INV-009</div>
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:10px">
+                                            <div class="av av-e" style="width:30px;height:30px;font-size:.75rem">AS</div><span>Arjun Sharma</span></div>
+                                    </td>
+                                    <td>SaaS Landing Page</td>
+                                    <td class="tbl-mono">₹12,000</td>
+                                    <td style="font-size:.8rem">Jul 10</td>
+                                    <td><span class="badge b-due">Pending</span></td>
+                                    <td><button class="btn btn-sm btn-ghost">Copy Link</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">#INV-007</div>
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:10px">
+                                            <div class="av av-e" style="width:30px;height:30px;font-size:.75rem">AS</div><span>Arjun Sharma</span></div>
+                                    </td>
+                                    <td>SaaS Landing Page</td>
+                                    <td class="tbl-mono">₹16,000</td>
+                                    <td style="font-size:.8rem">Jun 12</td>
+                                    <td><span class="badge b-paid">Paid</span></td>
+                                    <td><button class="btn btn-sm btn-ghost">Download</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">#INV-006</div>
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:10px">
+                                            <div class="av av-t" style="width:30px;height:30px;font-size:.75rem">RM</div><span>Radhika Mehta</span></div>
+                                    </td>
+                                    <td>E-commerce Redesign</td>
+                                    <td class="tbl-mono">₹17,000</td>
+                                    <td style="font-size:.8rem">Jun 1</td>
+                                    <td><span class="badge b-paid">Paid</span></td>
+                                    <td><button class="btn btn-sm btn-ghost">Download</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">#INV-005</div>
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:10px">
+                                            <div class="av av-t" style="width:30px;height:30px;font-size:.75rem">RM</div><span>Radhika Mehta</span></div>
+                                    </td>
+                                    <td>E-commerce Redesign</td>
+                                    <td class="tbl-mono">₹8,000</td>
+                                    <td style="font-size:.8rem">May 20</td>
+                                    <td><span class="badge b-paid">Paid</span></td>
+                                    <td><button class="btn btn-sm btn-ghost">Download</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ PAYMENTS ══════════════════════════════════ -->
+                <div class="page" id="page-payments">
+                    <div class="pg-hd">
+                        <div class="pg-eyebrow">Payment Gateway</div>
+                        <h1 class="pg-title">Collect &amp; <em>Track Payments.</em></h1>
+                        <p class="pg-sub">Powered by Razorpay · All transactions encrypted</p>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+                            <div class="stat-value">₹1.4L</div>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                            <div class="stat-value">₹30k</div>
+                            <div class="stat-label">Awaiting</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                            <div class="stat-delta">18 txns</div>
+                            <div class="stat-value">₹4.2L</div>
+                            <div class="stat-label">Total Collected</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                            <div class="stat-value">4.2 d</div>
+                            <div class="stat-label">Avg Collection Time</div>
+                        </div>
+                    </div>
+
+                    <div class="bottom-row" style="margin-bottom:32px">
+                        <div class="card">
+                            <div class="sec-hd" style="margin-bottom:16px">
+                                <h2 class="sec-title" style="font-size:1.1rem">Revenue — Last 6 Months</h2>
+                            </div>
+                            <div class="chart-bars">
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹68k</div>
+                                    <div class="chart-bar" style="height:55px"></div>
+                                    <div class="chart-month">Feb</div>
+                                </div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹82k</div>
+                                    <div class="chart-bar" style="height:66px"></div>
+                                    <div class="chart-month">Mar</div>
+                                </div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹55k</div>
+                                    <div class="chart-bar" style="height:44px"></div>
+                                    <div class="chart-month">Apr</div>
+                                </div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹94k</div>
+                                    <div class="chart-bar" style="height:75px"></div>
+                                    <div class="chart-month">May</div>
+                                </div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹1.1L</div>
+                                    <div class="chart-bar" style="height:88px"></div>
+                                    <div class="chart-month">Jun</div>
+                                </div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-val">₹1.4L</div>
+                                    <div class="chart-bar this" style="height:112px"></div>
+                                    <div class="chart-month">Jul</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="sec-hd" style="margin-bottom:16px">
+                                <h2 class="sec-title" style="font-size:1.1rem">Request a Payment</h2>
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px"><label>SELECT CLIENT</label><select><option>Radhika Mehta</option><option>Arjun Sharma</option><option>Priya Nair</option></select></div>
+                            <div class="form-group" style="margin-bottom:12px"><label>INVOICE / MILESTONE</label><select><option>#INV-008 — ₹18,000 (Overdue)</option><option>#INV-009 — ₹12,000</option></select></div>
+                            <div class="form-group" style="margin-bottom:20px"><label>AMOUNT (₹)</label><input type="number" value="18000"></div>
+                            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openModal('modal-razorpay')">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        Generate Payment Link
+      </button>
+                        </div>
+                    </div>
+
+                    <div class="sec-hd">
+                        <h2 class="sec-title">Transaction History</h2>
+                    </div>
+                    <div class="card" style="padding:0">
+                        <table class="tbl">
+                            <thead>
+                                <tr>
+                                    <th>Txn ID</th>
+                                    <th>Client</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">pay_Q3bXkN</div>
+                                    </td>
+                                    <td>Arjun Sharma</td>
+                                    <td>UPI · GPay</td>
+                                    <td class="tbl-mono">₹16,000</td>
+                                    <td style="font-size:.8rem">Jun 18</td>
+                                    <td><span class="badge b-paid">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">pay_P2aWmM</div>
+                                    </td>
+                                    <td>Radhika Mehta</td>
+                                    <td>Net Banking</td>
+                                    <td class="tbl-mono">₹17,000</td>
+                                    <td style="font-size:.8rem">Jun 1</td>
+                                    <td><span class="badge b-paid">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">pay_N8cYjL</div>
+                                    </td>
+                                    <td>Radhika Mehta</td>
+                                    <td>UPI · PhonePe</td>
+                                    <td class="tbl-mono">₹8,000</td>
+                                    <td style="font-size:.8rem">May 20</td>
+                                    <td><span class="badge b-paid">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">pay_M1dZkK</div>
+                                    </td>
+                                    <td>Neeraj Kumar</td>
+                                    <td>Debit Card</td>
+                                    <td class="tbl-mono">₹18,000</td>
+                                    <td style="font-size:.8rem">May 5</td>
+                                    <td><span class="badge b-paid">Success</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ FILES ══════════════════════════════════ -->
+                <div class="page" id="page-files">
+                    <div class="pg-hd-row">
+                        <div>
+                            <div class="pg-eyebrow">File Manager</div>
+                            <h1 class="pg-title">Project <em>Files.</em></h1>
+                            <p class="pg-sub">Secure delivery for every client · 24 files · 1.2 GB used</p>
+                        </div>
+                        <button class="btn btn-primary">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Upload File
+    </button>
+                    </div>
+
+                    <div class="upload-drop">
+                        <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                        <p>Drag &amp; drop files here</p>
+                        <small>Figma, PDF, ZIP, images · Max 100MB per file</small>
+                    </div>
+
+                    <div class="sec-hd">
+                        <h2 class="sec-title">Recent Files</h2><a class="sec-action">Sort by date ↓</a></div>
+
+                    <div class="files-grid">
+                        <div class="file-card">
+                            <div class="file-icon fi-fig">🎨</div>
+                            <div class="file-name">Homepage_v3_final.fig</div>
+                            <div class="file-meta">24.5 MB · Jun 18</div><span class="file-project">E-commerce Redesign</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-pdf">📄</div>
+                            <div class="file-name">Brand_Guidelines.pdf</div>
+                            <div class="file-meta">4.1 MB · Jun 15</div><span class="file-project">E-commerce Redesign</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-zip">📦</div>
+                            <div class="file-name">Assets_v2.zip</div>
+                            <div class="file-meta">87 MB · Jun 14</div><span class="file-project">SaaS Landing Page</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-img">🖼️</div>
+                            <div class="file-name">Moodboard_Priya.png</div>
+                            <div class="file-meta">3.8 MB · Jun 12</div><span class="file-project">Brand Identity Kit</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-fig">🎨</div>
+                            <div class="file-name">SaaS_Wireframes.fig</div>
+                            <div class="file-meta">18.2 MB · Jun 9</div><span class="file-project">SaaS Landing Page</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-pdf">📄</div>
+                            <div class="file-name">Contract_VK.pdf</div>
+                            <div class="file-meta">0.9 MB · Jun 7</div><span class="file-project">Portfolio Website</span></div>
+                        <div class="file-card">
+                            <div class="file-icon fi-img">🖼️</div>
+                            <div class="file-name">CafeHero_final.jpg</div>
+                            <div class="file-meta">5.2 MB · May 28</div><span class="file-project">Cafe Website</span></div>
+                        <div class="file-card" style="border-style:dashed;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:140px">
+                            <div class="add-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                            <div class="add-label" style="font-size:.74rem">Upload</div>
+                        </div>
+                    </div>
+
+                    <div class="sec-hd" style="margin-top:8px">
+                        <h2 class="sec-title">By Project</h2>
+                    </div>
+                    <div class="card" style="padding:0">
+                        <table class="tbl">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Client</th>
+                                    <th>Files</th>
+                                    <th>Size</th>
+                                    <th>Last Upload</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">E-commerce Redesign</div>
+                                    </td>
+                                    <td>Radhika Mehta</td>
+                                    <td>9</td>
+                                    <td>142 MB</td>
+                                    <td style="font-size:.8rem">Jun 18</td>
+                                    <td><button class="btn btn-sm btn-ghost">View All</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">SaaS Landing Page</div>
+                                    </td>
+                                    <td>Arjun Sharma</td>
+                                    <td>7</td>
+                                    <td>88 MB</td>
+                                    <td style="font-size:.8rem">Jun 14</td>
+                                    <td><button class="btn btn-sm btn-ghost">View All</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">Brand Identity Kit</div>
+                                    </td>
+                                    <td>Priya Nair</td>
+                                    <td>3</td>
+                                    <td>12 MB</td>
+                                    <td style="font-size:.8rem">Jun 12</td>
+                                    <td><button class="btn btn-sm btn-ghost">View All</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="tbl-name">Portfolio Website</div>
+                                    </td>
+                                    <td>Vikram Kapoor</td>
+                                    <td>2</td>
+                                    <td>5 MB</td>
+                                    <td style="font-size:.8rem">Jun 7</td>
+                                    <td><button class="btn btn-sm btn-ghost">View All</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════ SETTINGS ══════════════════════════════════ -->
+                <div class="page" id="page-settings">
+                    <div class="pg-hd">
+                        <div class="pg-eyebrow">Workspace Settings</div>
+                        <h1 class="pg-title">Your <em>Preferences.</em></h1>
+                        <p class="pg-sub">Manage your profile, billing, and notifications</p>
+                    </div>
+
+                    <div class="settings-layout">
+                        <div class="settings-nav">
+                            <button class="sn-item active" onclick="settingsTab(this)">Profile</button>
+                            <button class="sn-item" onclick="settingsTab(this)">Business Info</button>
+                            <button class="sn-item" onclick="settingsTab(this)">Notifications</button>
+                            <button class="sn-item" onclick="settingsTab(this)">Payment Gateway</button>
+                            <button class="sn-item" onclick="settingsTab(this)">Security</button>
+                            <button class="sn-item" onclick="settingsTab(this)">Danger Zone</button>
+                        </div>
+
+                        <div class="settings-content">
+                            <div class="settings-section">
+                                <div class="profile-av-wrap">
+                                    <div class="profile-av-big">K</div>
+                                    <div class="profile-av-info">
+                                        <h3>Kunaal Verma</h3>
+                                        <p>Freelance Frontend Developer · Jaipur, India</p>
+                                        <button class="btn btn-ghost btn-sm" style="margin-top:8px">Change Photo</button>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>FIRST NAME</label><input value="Kunaal"></div>
+                                    <div class="form-group"><label>LAST NAME</label><input value="Verma"></div>
+                                    <div class="form-group"><label>EMAIL</label><input value="kunaal@freelance.in"></div>
+                                    <div class="form-group"><label>PHONE</label><input value="+91 98765 43210"></div>
+                                    <div class="form-group full"><label>BIO</label><textarea>Freelance frontend developer specializing in React, Tailwind, and clean UI. Based in Jaipur, building polished digital products for Indian startups and businesses.</textarea></div>
+                                </div>
+                                <button class="btn btn-primary">Save Changes</button>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="ss-title">Notification Preferences</div>
+                                <div class="ss-sub">Control when and how you receive alerts</div>
+                                <div class="toggle-row">
+                                    <div class="toggle-info">
+                                        <div class="tg-label">Payment Received</div>
+                                        <div class="tg-desc">Get notified instantly when a client pays</div>
+                                    </div>
+                                    <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                                </div>
+                                <div class="toggle-row">
+                                    <div class="toggle-info">
+                                        <div class="tg-label">Invoice Overdue</div>
+                                        <div class="tg-desc">Alert when a payment is past due date</div>
+                                    </div>
+                                    <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                                </div>
+                                <div class="toggle-row">
+                                    <div class="toggle-info">
+                                        <div class="tg-label">WhatsApp Reminders</div>
+                                        <div class="tg-desc">Auto-escalate overdue invoices via WhatsApp</div>
+                                    </div>
+                                    <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                                </div>
+                                <div class="toggle-row">
+                                    <div class="toggle-info">
+                                        <div class="tg-label">File Downloads</div>
+                                        <div class="tg-desc">Notify when a client downloads a file</div>
+                                    </div>
+                                    <div class="toggle" onclick="this.classList.toggle('on')"></div>
+                                </div>
+                                <div class="toggle-row">
+                                    <div class="toggle-info">
+                                        <div class="tg-label">Weekly Summary</div>
+                                        <div class="tg-desc">Email digest of revenue and project status</div>
+                                    </div>
+                                    <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="ss-title">Payment Gateway</div>
+                                <div class="ss-sub">Connected via Razorpay · Test mode active</div>
+                                <div class="form-row">
+                                    <div class="form-group"><label>RAZORPAY KEY ID</label><input value="rzp_test_••••••••••••" type="password"></div>
+                                    <div class="form-group"><label>ACCOUNT NAME</label><input value="Kunaal Verma Freelance"></div>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px"><label>DEFAULT CURRENCY</label><select><option>INR — Indian Rupee</option></select></div>
+                                <div style="display:flex;gap:10px">
+                                    <button class="btn btn-ghost">Test Connection</button>
+                                    <button class="btn btn-primary">Save Gateway</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- ══════════════════════════ MODALS ══════════════════════════ -->
+
+        <!-- New Project Modal -->
+        <div class="modal-overlay" id="modal-new-project" onclick="closeModalOnBg(event,'modal-new-project')">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('modal-new-project')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <div class="modal-eyebrow">New Project</div>
+                <div class="modal-title">Start a project.</div>
+                <div class="modal-sub">Fill in the details and your client gets a portal invite automatically.</div>
+                <div class="form-group" style="margin-bottom:14px"><label>PROJECT NAME</label><input placeholder="e.g. E-commerce Redesign"></div>
+                <div class="form-group" style="margin-bottom:14px"><label>ASSIGN CLIENT</label><select><option>Select a client…</option><option>Radhika Mehta</option><option>Arjun Sharma</option><option>Priya Nair</option><option>+ Invite new client</option></select></div>
+                <div class="form-row" style="margin-bottom:14px">
+                    <div class="form-group"><label>START DATE</label><input type="date"></div>
+                    <div class="form-group"><label>DEADLINE</label><input type="date"></div>
+                </div>
+                <div class="form-group" style="margin-bottom:14px"><label>TOTAL PROJECT VALUE (₹)</label><input type="number" placeholder="60000"></div>
+                <div class="form-group" style="margin-bottom:0"><label>MILESTONES (one per line)</label><textarea placeholder="Discovery & Strategy — ₹10,000&#10;UI Design — ₹20,000&#10;Development — ₹25,000&#10;Launch & Handoff — ₹5,000"></textarea></div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeModal('modal-new-project')">Cancel</button>
+                    <button class="btn btn-primary">Create Project</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Client Modal -->
+        <div class="modal-overlay" id="modal-new-client" onclick="closeModalOnBg(event,'modal-new-client')">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('modal-new-client')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <div class="modal-eyebrow">New Client</div>
+                <div class="modal-title">Invite a client.</div>
+                <div class="modal-sub">They'll receive a portal login and can view their projects immediately.</div>
+                <div class="form-row" style="margin-bottom:14px">
+                    <div class="form-group"><label>FIRST NAME</label><input placeholder="Priya"></div>
+                    <div class="form-group"><label>LAST NAME</label><input placeholder="Nair"></div>
+                </div>
+                <div class="form-group" style="margin-bottom:14px"><label>EMAIL</label><input type="email" placeholder="priya@brand.co"></div>
+                <div class="form-group" style="margin-bottom:14px"><label>BUSINESS / COMPANY</label><input placeholder="D2C Skincare Brand"></div>
+                <div class="form-group" style="margin-bottom:14px"><label>PHONE (for WhatsApp reminders)</label><input type="tel" placeholder="+91 98765 43210"></div>
+                <div class="form-group" style="margin-bottom:0"><label>NOTE (optional)</label><textarea placeholder="Any initial context about this client…"></textarea></div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeModal('modal-new-client')">Cancel</button>
+                    <button class="btn btn-primary">Send Invite</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Invoice Modal -->
+        <div class="modal-overlay" id="modal-new-invoice" onclick="closeModalOnBg(event,'modal-new-invoice')">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('modal-new-invoice')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <div class="modal-eyebrow">New Invoice</div>
+                <div class="modal-title">Generate an invoice.</div>
+                <div class="modal-sub">A payment link is auto-created via Razorpay.</div>
+                <div class="form-group" style="margin-bottom:14px"><label>CLIENT</label><select><option>Radhika Mehta</option><option>Arjun Sharma</option></select></div>
+                <div class="form-group" style="margin-bottom:14px"><label>PROJECT</label><select><option>E-commerce Redesign</option><option>SaaS Landing Page</option></select></div>
+                <div class="form-group" style="margin-bottom:14px"><label>MILESTONE / DESCRIPTION</label><input placeholder="e.g. Development Phase — 50% completion"></div>
+                <div class="form-row" style="margin-bottom:14px">
+                    <div class="form-group"><label>AMOUNT (₹)</label><input type="number" placeholder="18000"></div>
+                    <div class="form-group"><label>DUE DATE</label><input type="date"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeModal('modal-new-invoice')">Cancel</button>
+                    <button class="btn btn-primary">Generate &amp; Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Razorpay Mock Modal -->
+        <div class="modal-overlay" id="modal-razorpay" onclick="closeModalOnBg(event,'modal-razorpay')">
+            <div class="modal" style="max-width:440px">
+                <button class="modal-close" onclick="closeModal('modal-razorpay')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <div class="modal-eyebrow">Payment Link Generated</div>
+                <div class="modal-title">Ready to share.</div>
+                <div class="razorpay-mock">
+                    <div class="rzp-header">
+                        <div class="rzp-logo">Razorpay</div>
+                        <div style="margin-left:auto;text-align:right">
+                            <div class="rzp-amount">₹18,000</div>
+                            <div class="rzp-label">E-commerce Redesign · Milestone 3</div>
+                        </div>
+                    </div>
+                    <div class="rzp-label" style="margin-bottom:10px;font-weight:600;color:var(--brown-mid)">Pay via</div>
+                    <div class="rzp-methods">
+                        <button class="rzp-method active">UPI</button>
+                        <button class="rzp-method">Net Banking</button>
+                        <button class="rzp-method">Card</button>
+                        <button class="rzp-method">Wallet</button>
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px"><label>UPI ID</label><input placeholder="name@upi"></div>
+                    <button class="btn btn-primary" style="width:100%;justify-content:center;background:#2D72D9">Pay ₹18,000</button>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:8px">
+                    <input value="https://rzp.io/l/abc123xyz" style="flex:1;font-size:.78rem" readonly>
+                    <button class="btn btn-ghost btn-sm">Copy</button>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" onclick="closeModal('modal-razorpay')">Close</button>
+                    <button class="wa-btn" style="border-radius:8px;padding:10px 18px">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:white;stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        Send via WhatsApp
+      </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAB -->
+        <button class="fab" onclick="openModal('modal-new-project')" title="New project">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+        <div class="watermark">Flow.</div>
+
+        <script>
+            function navigate(page) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                const pg = document.getElementById('page-' + page);
+                if (pg) pg.classList.add('active');
+                const si = document.querySelector('[data-page="' + page + '"]');
+                if (si) si.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            function openModal(id) {
+                document.getElementById(id).classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            function closeModalOnBg(e, id) {
+                if (e.target === e.currentTarget) closeModal(id);
+            }
+
+            function settingsTab(el) {
+                document.querySelectorAll('.sn-item').forEach(i => i.classList.remove('active'));
+                el.classList.add('active');
+            }
+
+            // Filter tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    this.closest('div').querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Razorpay method tabs
+            document.querySelectorAll('.rzp-method').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.rzp-methods').querySelectorAll('.rzp-method').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            function toggleMobileSidebar() {
+                const sidebar = document.querySelector('.sidebar');
+                sidebar.classList.toggle('mobile-open');
+            }
+
+            // Modify your existing navigate function to close the menu automatically on tap
+            const originalNavigate = navigate;
+            navigate = function(page) {
+                originalNavigate(page);
+                // Close sidebar on mobile after navigating
+                document.querySelector('.sidebar').classList.remove('mobile-open');
+            };
+        </script>
+</body>
+
+</html>
