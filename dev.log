@@ -101,3 +101,22 @@
  ✓ Compiled /api/dashboard in 797ms (554 modules)
  GET /api/dashboard 200 in 1332ms
  GET /api/dashboard 200 in 1334ms
+ GET /dashboard 200 in 1334ms
+ GET /dashboard 200 in 211ms
+ ○ Compiling /api/auth/me ...
+ ✓ Compiled /api/auth/me in 5.3s (547 modules)
+ GET /api/auth/me 200 in 7276ms
+ GET /api/auth/me 200 in 7285ms
+ GET /api/dashboard 200 in 7329ms
+ GET /api/dashboard 200 in 7351ms
+ ○ Compiling /api/auth/login ...
+ ✓ Compiled /api/auth/login in 1815ms (818 modules)
+ POST /api/auth/login 401 in 2167ms
+ ✓ Compiled in 926ms (268 modules)
+ POST /api/auth/login 200 in 234ms
+ GET /dashboard 200 in 177ms
+ GET /dashboard 200 in 106ms
+ GET /api/auth/me 200 in 338ms
+ GET /api/auth/me 200 in 340ms
+ GET /api/dashboard 200 in 375ms
+ GET /api/dashboard 200 in 391ms

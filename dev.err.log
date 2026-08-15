@@ -9,3 +9,5 @@
 (node:10604) [MONGOOSE] Warning: Duplicate schema index on {"clientId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
 (node:10604) [MONGOOSE] Warning: Duplicate schema index on {"clientId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
 (node:10604) [MONGOOSE] Warning: Duplicate schema index on {"clientId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:10604) [MONGOOSE] Warning: Duplicate schema index on {"clientId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:10604) [MONGOOSE] Warning: Duplicate schema index on {"clientId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
